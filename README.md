@@ -9,6 +9,16 @@ A clean, single-file responsive CV and portfolio website template with:
 
 ---
 
+## Preview
+
+### Light Mode
+![CV Website Template — Light Mode](./assets/preview-light.png)
+
+### Dark Mode
+![CV Website Template — Dark Mode](./assets/preview-dark.png)
+
+---
+
 ## Repository Structure
 
 ```text
