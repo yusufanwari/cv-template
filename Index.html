@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Rivera | Sales Operations &amp; Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #d6d3c9;
+      --accent: #1d4ed8;
+      --accent-ink: #ffffff;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --ink: #f8fafc;
+      --ink-muted: #cbd5e1;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-ink: #0b1120;
+      --accent-soft: #172554;
+      --accent-border: #1e40af;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .hero-grid > *,
+    .sys-grid > *,
+    .two-col > *,
+    .contact-grid > *,
+    .exp-card,
+    .sys-card,
+    .panel,
+    .contact-card {
+      min-width: 0;
+    }
+
+    .hero-role,
+    .exp-org,
+    .tech-line,
+    .contact-val {
+      overflow-wrap: anywhere;
+    }
+
+    a[href], button, summary, select, [role="button"] {
+      cursor: pointer;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background-color: var(--surface-alt);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background-color: var(--surface-alt);
+      border-color: var(--ink-muted);
+    }
+
+    .ctrl-btn.primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .ctrl-btn.primary:hover {
+      opacity: 0.92;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-role {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-summary {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-link:hover {
+      background-color: var(--surface-alt);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-link.solid {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-link.solid:hover {
+      opacity: 0.92;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .meta-strip strong {
+      color: var(--ink);
+    }
+
+    .portrait-frame {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      max-width: 340px;
+      margin-left: auto;
+    }
+
+    .portrait-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 520 / 693;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+    }
+
+    .portrait-caption {
+      padding: 10px 4px 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Experience Timeline */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .exp-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .exp-card.featured {
+      border-left: 4px solid var(--accent);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+      margin-bottom: 4px;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .exp-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .exp-org {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .exp-bullets {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exp-bullets li {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .exp-bullets strong {
+      color: var(--ink);
+    }
+
+    /* Systems & Portfolio */
+    .sys-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+    }
+
+    .sys-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sys-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .sys-card.flagship {
+      background-color: var(--surface);
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sys-tag {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .sys-card p {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .tech-line {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Skills & Education Two-Column */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .skill-row {
+      margin-bottom: 16px;
+    }
+
+    .skill-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-row-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+    }
+
+    .edu-block {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-block:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .contact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .contact-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .contact-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .toast-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 22px;
+    }
+
+    .site-footer {
+      padding: 28px 0 40px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .sys-grid,
+      .two-col,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-frame {
+        margin: 0 auto;
+        max-width: 280px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 20px;
+        gap: 4px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 12px;
+      }
+
+      .nav-bar {
+        gap: 6px;
+      }
+
+      .brand {
+        font-size: 0.9rem;
+      }
+
+      .nav-controls {
+        gap: 6px;
+      }
+
+      .ctrl-btn {
+        min-width: 44px;
+        padding: 0 10px;
+        font-size: 0.78rem;
+      }
+
+      #printBtn {
+        display: none;
+      }
+    }
+
+    /* Print / Save PDF */
+    @media print {
+      @page { size: A4; margin: 10mm 12mm; }
+      .site-header, .hero-actions, .ctrl-btn, .toast-status, .portrait-caption {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 9pt;
+        line-height: 1.38;
+      }
+      .container {
+        padding: 0;
+        max-width: 100%;
+      }
+      .hero {
+        padding: 0 0 10px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr 140px;
+        gap: 16px;
+        align-items: start;
+      }
+      .portrait-frame {
+        padding: 4px;
+        border-radius: 8px;
+        max-width: 140px;
+        box-shadow: none;
+      }
+      h1 { font-size: 20pt; margin-bottom: 6px; }
+      h2 { font-size: 13pt; }
+      .section {
+        padding: 10px 0;
+      }
+      .section-head {
+        margin-bottom: 8px;
+      }
+      .exp-list, .sys-stack {
+        gap: 8px;
+      }
+      .exp-card, .sys-card, .panel, .contact-card {
+        padding: 10px 12px;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .sys-grid, .two-col, .contact-grid {
+        gap: 10px;
+      }
+      .site-footer {
+        padding: 10px 0 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">Alex <span>Rivera</span></a>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="navLinks" class="nav-links">
+          <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
+          <li><a href="#systems" data-i18n="nav_sys">Systems</a></li>
+          <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+          <li><a href="#education" data-i18n="nav_edu">Education</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" id="langBtn" class="ctrl-btn" aria-label="Switch language between English and Indonesian">ID</button>
+        <button type="button" id="themeBtn" class="ctrl-btn" aria-label="Toggle light and dark theme">Dark</button>
+        <button type="button" id="menuToggle" class="ctrl-btn menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hero_eyebrow">Jakarta, Indonesia · Available for Analytics &amp; Operations</p>
+          <h1>Alex Rivera</h1>
+          <p class="hero-role" data-i18n="hero_role">Sales Operations &amp; Data Analyst | Python &amp; Bot Automation | Web Dashboards &amp; GIS</p>
+          <p class="hero-summary" data-i18n="hero_summary">
+            Sales Operations &amp; Data Analyst with 10+ years of experience delivering operational analytics, order pipeline optimization, and automated reporting systems in the telecommunications and broadband services industry. I build practical end-to-end tools using Python, MySQL, Flask, GIS Reverse Geocoding, and Telegram Bots to turn raw daily transactions into reliable executive decisions.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-link solid" href="#contact" data-i18n="cta_contact">Contact Me</a>
+            <a class="btn-link" href="https://www.linkedin.com/in/your-profile/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+            <button type="button" id="heroCopyEmail" class="btn-link" data-i18n="cta_copy_email">Copy Email</button>
+            <button type="button" id="heroPrintBtn" class="btn-link" data-i18n="btn_print">Print / PDF</button>
+          </div>
+
+          <div class="meta-strip">
+            <div><strong data-i18n="lbl_domicile">Residence:</strong> Jakarta, Indonesia</div>
+            <div><strong data-i18n="lbl_exp_yrs">Experience:</strong> 10+ Years (2015 - 2026)</div>
+            <div><strong data-i18n="lbl_langs">Languages:</strong> Indonesian, Spanish, English</div>
+          </div>
+          <p id="copyToast" class="toast-status" aria-live="polite"></p>
+        </div>
+
+        <div class="portrait-frame">
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 693"><rect width="520" height="693" fill="%23e8eef5"/><circle cx="260" cy="245" r="95" fill="%2394a3b8"/><path d="M110 560c0-88 67-155 150-155s150 67 150 155v133H110z" fill="%2394a3b8"/><text x="260" y="650" font-family="sans-serif" font-size="22" text-anchor="middle" fill="%23475569">YOUR PHOTO HERE</text></svg>"
+            alt="Portrait of Alex Rivera"
+            width="520"
+            height="693"
+            fetchpriority="high"
+          >
+          <div class="portrait-caption">
+            <span>OPERATIONS</span>
+            <span>DATA &amp; AUTOMATION</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="sec_exp">Work Experience</h2>
+          <span class="section-kicker">2015 - 2026</span>
+        </div>
+
+        <div class="exp-list">
+          <article class="exp-card featured">
+            <div class="exp-top">
+              <h3>Marketing &amp; Data Analyst / Sales Operations</h3>
+              <span class="exp-date">Jan 2025 - Dec 2026</span>
+            </div>
+            <p class="exp-org" data-i18n="exp1_org">PT Example Tech Solutions (Operations Division)</p>
+            <ul class="exp-bullets">
+              <li data-i18n="exp1_b1"><strong>Regional Operations:</strong> Manage and analyze daily, weekly, and monthly sales pipeline metrics (order input, reservation, activation/PS, arrears monitoring, and field visit compliance) for management and team leaders.</li>
+              <li data-i18n="exp1_b2"><strong>Regional Dual-Role Assignment (Jul - Aug 2026):</strong> Assigned at the Regional level to architect and deploy cross-branch bot report automation workflows.</li>
+              <li data-i18n="exp1_b3"><strong>Automation Ecosystems:</strong> Build and maintain Python &amp; Telegram Bot reporting pipelines (MySQL, Pandas, Matplotlib, REST APIs) for scheduled data sync, HD image/PDF reporting, and instant order or device lookup.</li>
+              <li data-i18n="exp1_b4"><strong>Web Dashboards &amp; GIS:</strong> Develop interactive Flask &amp; Chart.js dashboards with Leaflet GeoJSON boundary mapping and Google Apps Script Web Apps for real-time field escalation tracking.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-top">
+              <h3>Sales Operations &amp; Data Analyst</h3>
+              <span class="exp-date">Jun 2023 - Dec 2024</span>
+            </div>
+            <p class="exp-org" data-i18n="exp2_org">PT Digital Services Indonesia (Operations Support)</p>
+            <ul class="exp-bullets">
+              <li data-i18n="exp2_b1">Processed and analyzed 1,000+ daily sales transactions into structured daily, weekly, and monthly performance reports for marketing teams and management.</li>
+              <li data-i18n="exp2_b2">Drove Order-to-Completed installation ratios up by <strong>30%</strong> through customer data validation, pre-order and post-order issue resolution, and cross-functional technical escalation.</li>
+              <li data-i18n="exp2_b3">Monitored end-to-end order pipelines and operational coordination to ensure on-time service activation.</li>
+            </ul>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-top">
+              <h3>Sales Operations Support</h3>
+              <span class="exp-date">Oct 2015 - May 2023</span>
+            </div>
+            <p class="exp-org" data-i18n="exp3_org">PT Network Solutions Nusantara (Data &amp; Migration)</p>
+            <ul class="exp-bullets">
+              <li data-i18n="exp3_b1">Managed Micro Demand databases supporting large-scale network modernization from copper to fiber-optic (FTTH) infrastructure.</li>
+              <li data-i18n="exp3_b2">Conducted area potential mapping, field order input validation, and periodic migration progress reporting.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="sec_sys">Internal Systems &amp; Automation Portfolio</h2>
+          <span class="section-kicker" data-i18n="sec_sys_sub">Anonymized Case Studies</span>
+        </div>
+
+        <div class="sys-grid">
+          <article class="sys-card flagship">
+            <div>
+              <span class="sys-tag">FLAGSHIP PLATFORM</span>
+              <h3 data-i18n="sys1_title">Executive Web Dashboard &amp; GIS Territory Analytics</h3>
+              <p data-i18n="sys1_desc">
+                Built a full-stack analytics portal tracking daily, month-to-month, and regional KPIs alongside an interactive 2.5D/GeoJSON territory map. Supports real-time filtering across clusters, cities, and districts, plus one-click multi-slide PowerPoint (.pptx), PDF, and HD PNG presentation export.
+              </p>
+            </div>
+            <div class="tech-line">Python · Flask · JavaScript · Chart.js · Leaflet GeoJSON · PptxGenJS</div>
+          </article>
+
+          <div class="sys-stack">
+            <article class="sys-card">
+              <span class="sys-tag">BOT &amp; GAS WEB APP</span>
+              <h3 data-i18n="sys2_title">Order Escalation Matrix &amp; Scheduled PDF Bot</h3>
+              <p data-i18n="sys2_desc">
+                Automated monitoring of field bottlenecks (technical checks, scheduling, hardware, address issues) with Google Apps Script web integration and scheduled visual matrix PDF reports.
+              </p>
+            </article>
+
+            <article class="sys-card">
+              <span class="sys-tag">GIS PIPELINE</span>
+              <h3 data-i18n="sys3_title">Reverse Geocoding &amp; Batch Coordinate Engine</h3>
+              <p data-i18n="sys3_desc">
+                Instant coordinate-to-boundary lookup and batch CSV processor mapping latitude/longitude pairs to City, District, Sub-district, and official administrative region codes.
+              </p>
+            </article>
+
+            <article class="sys-card">
+              <span class="sys-tag">BILLING &amp; SEARCH</span>
+              <h3 data-i18n="sys4_title">Billing Inquiry, Churn Classifier &amp; Incentive Bot</h3>
+              <p data-i18n="sys4_desc">
+                Real-time billing API check, multi-month arrears classification, multi-program sales incentive calculator, and instant order/device lookup via Telegram.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container two-col">
+        <div class="panel">
+          <div class="section-head" style="margin-bottom: 18px;">
+            <h2 data-i18n="sec_skills">Technical Skills</h2>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-row-title" data-i18n="sk_prog">Programming &amp; Web</div>
+            <div class="chip-wrap">
+              <span class="chip">Python</span>
+              <span class="chip">Rust</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Node.js</span>
+              <span class="chip">PHP</span>
+              <span class="chip">Flask</span>
+              <span class="chip">Google Apps Script</span>
+              <span class="chip">HTML / CSS</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-row-title" data-i18n="sk_data">Data, Database &amp; BI</div>
+            <div class="chip-wrap">
+              <span class="chip">SQL</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">Pandas</span>
+              <span class="chip">Matplotlib</span>
+              <span class="chip">Chart.js</span>
+              <span class="chip">Microsoft Excel</span>
+              <span class="chip">Google Sheets API</span>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-row-title" data-i18n="sk_ops">Automation, GIS &amp; Infrastructure</div>
+            <div class="chip-wrap">
+              <span class="chip">Telegram Bot API</span>
+              <span class="chip">REST APIs</span>
+              <span class="chip">Leaflet GeoJSON</span>
+              <span class="chip">Reverse Geocoding</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Linux / Bash</span>
+              <span class="chip">PowerShell</span>
+              <span class="chip">Git</span>
+              <span class="chip">Cloudflare Workers</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="education" class="panel">
+          <div class="section-head" style="margin-bottom: 18px;">
+            <h2 data-i18n="sec_edu">Education</h2>
+          </div>
+
+          <div class="edu-block">
+            <h3>Universitas Jakarta (USM)</h3>
+            <p class="exp-org" style="margin-bottom: 4px;" data-i18n="edu1_deg">Informatics Engineering (B.Sc. Coursework Completed)</p>
+            <p class="edu-meta">2016 - 2020 · B.Sc. Computer Science</p>
+          </div>
+
+          <div class="edu-block">
+            <h3>Example Vocational High School Jakarta</h3>
+            <p class="exp-org" style="margin-bottom: 4px;" data-i18n="edu2_deg">Multimedia Vocational Program</p>
+            <p class="edu-meta">Graduated 2014</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="sec_contact">Contact &amp; Links</h2>
+          <span class="section-kicker" data-i18n="sec_contact_sub">Direct Channels</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">you@example.com</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn-link solid" href="mailto:you@example.com" data-i18n="btn_send_email">Send Email</a>
+              <button type="button" id="cardCopyEmail" class="btn-link" data-i18n="cta_copy_email">Copy Email</button>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-label" data-i18n="lbl_phone">Phone / WhatsApp</div>
+              <div class="contact-val">+62 812-0000-0000</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn-link" href="https://wa.me/6281200000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="btn-link" href="https://wa.me/6281200000000" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">LinkedIn &amp; Location</div>
+              <div class="contact-val">Jakarta, Indonesia</div>
+            </div>
+            <a class="btn-link" href="https://www.linkedin.com/in/your-profile/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container site-footer">
+      <span>Alex Rivera</span>
+      <span data-i18n="footer_note">Sales Operations, Data Analytics &amp; Automation</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const i18n = {
+        en: {
+          nav_exp: "Experience",
+          nav_sys: "Systems",
+          nav_skills: "Skills",
+          nav_edu: "Education",
+          nav_contact: "Contact",
+          btn_print: "Print / PDF",
+          hero_eyebrow: "Jakarta, Indonesia · Available for Analytics & Operations",
+          hero_role: "Sales Operations & Data Analyst | Python & Bot Automation | Web Dashboards & GIS",
+          hero_summary: "Sales Operations & Data Analyst with 10+ years of experience delivering operational analytics, order pipeline optimization, and automated reporting systems in the telecommunications and broadband services industry. I build practical end-to-end tools using Python, MySQL, Flask, GIS Reverse Geocoding, and Telegram Bots to turn raw daily transactions into reliable executive decisions.",
+          cta_contact: "Contact Me",
+          cta_copy_email: "Copy Email",
+          lbl_domicile: "Residence:",
+          lbl_exp_yrs: "Experience:",
+          lbl_langs: "Languages:",
+          sec_exp: "Work Experience",
+          exp1_org: "PT Example Tech Solutions (Operations Division)",
+          exp1_b1: "<strong>Regional Operations:</strong> Manage and analyze daily, weekly, and monthly sales pipeline metrics (order input, reservation, activation/PS, arrears monitoring, and field visit compliance) for management and team leaders.",
+          exp1_b2: "<strong>Regional Dual-Role Assignment (Jul - Aug 2026):</strong> Assigned at the Regional level to architect and deploy cross-branch bot report automation workflows.",
+          exp1_b3: "<strong>Automation Ecosystems:</strong> Build and maintain Python & Telegram Bot reporting pipelines (MySQL, Pandas, Matplotlib, REST APIs) for scheduled data sync, HD image/PDF reporting, and instant order or device lookup.",
+          exp1_b4: "<strong>Web Dashboards & GIS:</strong> Develop interactive Flask & Chart.js dashboards with Leaflet GeoJSON boundary mapping and Google Apps Script Web Apps for real-time field escalation tracking.",
+          exp2_org: "PT Digital Services Indonesia (Operations Support)",
+          exp2_b1: "Processed and analyzed 1,000+ daily sales transactions into structured daily, weekly, and monthly performance reports for marketing teams and management.",
+          exp2_b2: "Drove Order-to-Completed installation ratios up by <strong>30%</strong> through customer data validation, pre-order and post-order issue resolution, and cross-functional technical escalation.",
+          exp2_b3: "Monitored end-to-end order pipelines and operational coordination to ensure on-time service activation.",
+          exp3_org: "PT Network Solutions Nusantara (Data &amp; Migration)",
+          exp3_b1: "Managed Micro Demand databases supporting large-scale network modernization from copper to fiber-optic (FTTH) infrastructure.",
+          exp3_b2: "Conducted area potential mapping, field order input validation, and periodic migration progress reporting.",
+          sec_sys: "Internal Systems & Automation Portfolio",
+          sec_sys_sub: "Anonymized Case Studies",
+          sys1_title: "Executive Web Dashboard & GIS Territory Analytics",
+          sys1_desc: "Built a full-stack analytics portal tracking daily, month-to-month, and regional KPIs alongside an interactive 2.5D/GeoJSON territory map. Supports real-time filtering across clusters, cities, and districts, plus one-click multi-slide PowerPoint (.pptx), PDF, and HD PNG presentation export.",
+          sys2_title: "Order Escalation Matrix & Scheduled PDF Bot",
+          sys2_desc: "Automated monitoring of field bottlenecks (technical checks, scheduling, hardware, address issues) with Google Apps Script web integration and scheduled visual matrix PDF reports.",
+          sys3_title: "Reverse Geocoding & Batch Coordinate Engine",
+          sys3_desc: "Instant coordinate-to-boundary lookup and batch CSV processor mapping latitude/longitude pairs to City, District, Sub-district, and official administrative region codes.",
+          sys4_title: "Billing Inquiry, Churn Classifier & Incentive Bot",
+          sys4_desc: "Real-time billing API check, multi-month arrears classification, multi-program sales incentive calculator, and instant order/device lookup via Telegram.",
+          sec_skills: "Technical Skills",
+          sk_prog: "Programming & Web",
+          sk_data: "Data, Database & BI",
+          sk_ops: "Automation, GIS & Infrastructure",
+          sec_edu: "Education",
+          edu1_deg: "Informatics Engineering (B.Sc. Coursework Completed)",
+          edu2_deg: "Multimedia Vocational Program",
+          sec_contact: "Contact & Links",
+          sec_contact_sub: "Direct Channels",
+          btn_send_email: "Send Email",
+          lbl_phone: "Phone / WhatsApp",
+          footer_note: "Sales Operations, Data Analytics & Automation"
+        },
+        id: {
+          nav_exp: "Pengalaman",
+          nav_sys: "Portofolio",
+          nav_skills: "Keahlian",
+          nav_edu: "Pendidikan",
+          nav_contact: "Kontak",
+          btn_print: "Cetak / PDF",
+          hero_eyebrow: "Jakarta, Indonesia · Terbuka untuk Data Analytics & Operasional",
+          hero_role: "Sales Operations & Data Analyst | Python & Bot Automation | Web Dashboard & GIS",
+          hero_summary: "Sales Operations & Data Analyst dengan pengalaman lebih dari 10 tahun mengelola analitik operasional, optimalisasi pipeline order, dan sistem pelaporan otomatis di sektor telekomunikasi & layanan broadband. Membangun sistem end-to-end menggunakan Python, MySQL, Flask, GIS Reverse Geocoding, dan Telegram Bot untuk mendukung keputusan manajemen secara real-time.",
+          cta_contact: "Hubungi Saya",
+          cta_copy_email: "Salin Email",
+          lbl_domicile: "Domisili:",
+          lbl_exp_yrs: "Pengalaman:",
+          lbl_langs: "Bahasa:",
+          sec_exp: "Pengalaman Kerja",
+          exp1_org: "PT Example Tech Solutions (Divisi Operasional)",
+          exp1_b1: "<strong>Operasional Regional:</strong> Mengelola dan menganalisis metrik penjualan harian, mingguan, dan bulanan (input order, reservasi, aktivasi/PS, monitoring tunggakan, serta kepatuhan kunjungan lapangan) untuk manajemen dan Team Leader.",
+          exp1_b2: "<strong>Penugasan Khusus Level Regional (Jul - Agu 2026, Dual-Role):</strong> Diperbantukan merangkap tugas di tingkat Regional untuk merancang dan mengimplementasikan sistem bot report automation lintas cabang.",
+          exp1_b3: "<strong>Ekosistem Otomasi:</strong> Membangun dan memelihara pipeline Python & Telegram Bot (MySQL, Pandas, Matplotlib, REST API) untuk sinkronisasi terjadwal, laporan gambar HD/PDF, dan pencarian order/perangkat instan.",
+          exp1_b4: "<strong>Web Dashboard & GIS:</strong> Mengembangkan dashboard interaktif Flask & Chart.js dengan pemetaan poligon GeoJSON serta Google Apps Script Web App untuk pemantauan eskalasi lapangan real-time.",
+          exp2_org: "PT Digital Services Indonesia (Dukungan Operasional)",
+          exp2_b1: "Mengolah dan menganalisis 1.000+ transaksi penjualan harian menjadi laporan performa harian, mingguan, dan bulanan bagi tim pemasaran dan manajemen.",
+          exp2_b2: "Mendorong kenaikan rasio penyelesaian instalasi (Order-to-Completed) hingga <strong>30%</strong> melalui verifikasi data pelanggan, penyelesaian kendala pre/post-order, serta eskalasi lintas unit teknis.",
+          exp2_b3: "Mengawal pipeline order dan koordinasi operasional agar target aktivasi layanan tercapai tepat waktu.",
+          exp3_org: "PT Network Solutions Nusantara (Data &amp; Migrasi)",
+          exp3_b1: "Mengelola database Micro Demand untuk mendukung proyek modernisasi jaringan dari kabel tembaga ke fiber optic (FTTH).",
+          exp3_b2: "Melakukan pemetaan potensi area, verifikasi kelengkapan input order tim lapangan, serta pelaporan progres migrasi berkala.",
+          sec_sys: "Portofolio Sistem & Otomasi Internal",
+          sec_sys_sub: "Studi Kasus Umum (Bebas Merk)",
+          sys1_title: "Executive Web Dashboard & GIS Territory Analytics",
+          sys1_desc: "Portal analitik full-stack untuk memantau KPI harian, MoM, dan regional dengan peta wilayah GeoJSON 2.5D interaktif. Mendukung filter per cluster, kota, hingga kecamatan serta ekspor otomatis ke PowerPoint (.pptx), PDF, dan PNG HD.",
+          sys2_title: "Order Escalation Matrix & Scheduled PDF Bot",
+          sys2_desc: "Pemantauan otomatis kendala lapangan (cek alpro, manja, perangkat, alamat) terintegrasi Google Apps Script Web App dan laporan matriks PDF terjadwal.",
+          sys3_title: "Reverse Geocoding & Batch Coordinate Engine",
+          sys3_desc: "Engine validasi koordinat Lat/Lon dan pemroses batch CSV yang memetakan titik ke batas resmi Kab/Kota, Kecamatan, Desa/Kelurahan, dan kode wilayah.",
+          sys4_title: "Billing Inquiry, Churn Classifier & Incentive Bot",
+          sys4_desc: "Pengecekan tagihan API real-time, klasifikasi tunggakan multi-bulan, kalkulator insentif sales multi-program, dan pencarian order/perangkat via Telegram.",
+          sec_skills: "Keahlian Teknis",
+          sk_prog: "Pemrograman & Web",
+          sk_data: "Data, Database & BI",
+          sk_ops: "Otomasi, GIS & Infrastruktur",
+          sec_edu: "Pendidikan",
+          edu1_deg: "S1 Teknik Informatika (140 SKS Ditempuh)",
+          edu2_deg: "Jurusan Multimedia",
+          sec_contact: "Kontak & Tautan",
+          sec_contact_sub: "Kanal Langsung",
+          btn_send_email: "Kirim Email",
+          lbl_phone: "Telepon / WhatsApp",
+          footer_note: "Sales Operations, Data Analytics & Automation"
+        }
+      };
+
+      let curLang = "en";
+      const langBtn = document.getElementById("langBtn");
+      const themeBtn = document.getElementById("themeBtn");
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      const copyToast = document.getElementById("copyToast");
+
+      function applyLang(lang) {
+        curLang = lang;
+        document.documentElement.lang = lang;
+        const dict = i18n[lang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+        langBtn.textContent = lang === "en" ? "ID" : "EN";
+      }
+
+      langBtn.addEventListener("click", () => {
+        applyLang(curLang === "en" ? "id" : "en");
+      });
+
+      themeBtn.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+      });
+
+      const heroPrintBtn = document.getElementById("heroPrintBtn");
+      if (heroPrintBtn) {
+        heroPrintBtn.addEventListener("click", () => {
+          window.print();
+        });
+      }
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navLinks.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      function copyEmail() {
+        const email = "you@example.com";
+        const msg = curLang === "en" ? "Email copied: you@example.com" : "Email disalin: you@example.com";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => {
+            copyToast.textContent = msg;
+          }).catch(() => {
+            copyToast.textContent = email;
+          });
+        } else {
+          copyToast.textContent = email;
+        }
+      }
+
+      document.getElementById("heroCopyEmail").addEventListener("click", copyEmail);
+      document.getElementById("cardCopyEmail").addEventListener("click", copyEmail);
+    })();
+  </script>
+</body>
+</html>
